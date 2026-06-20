@@ -26,8 +26,9 @@ src/
 │   ├── stellar/  # Stellar SDK wrapper and payment logic
 │   ├── db/       # Prisma schema and database clients
 │   └── payroll/  # Payroll batching and engine logic
-├── actions/      # Next.js Server Actions
-└── types/        # Shared TypeScript types
+├── utils/      
+    └── types/      # Shared TypeScript types
+    └── actions/    # Next.js Server Actions    
 ```
 
 ## Good First Issues
