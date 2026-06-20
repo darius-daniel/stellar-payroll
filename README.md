@@ -19,16 +19,23 @@ npm run dev
 ## Architecture
 
 ```text
-src/
-├── app/          # Next.js App Router (pages and layouts)
+stellar-payroll/
+├── actions/      # Next.js Server Actions
+├── app/          # Next.js App Router (pages, layouts, and API routes)
 ├── components/   # Shared UI components
-├── lib/
-│   ├── stellar/  # Stellar SDK wrapper and payment logic
-│   ├── db/       # Prisma schema and database clients
-│   └── payroll/  # Payroll batching and engine logic
-├── utils/      
-    └── types/      # Shared TypeScript types
-    └── actions/    # Next.js Server Actions    
+├── docs/         # Markdown design and architecture documents
+├── features/     # Feature-based modules
+│   ├── companies/# Company management
+│   ├── employees/# Employee directory
+│   ├── payroll/  # Payroll runs and engine logic
+│   └── reports/  # Reporting module
+├── lib/          # Core infrastructure boundaries
+│   ├── db/       # Database clients
+│   └── stellar/  # Stellar SDK wrappers and payment execution
+├── prisma/       # Prisma schema and migrations
+├── public/       # Static assets
+├── types/        # Shared TypeScript types
+└── utils/        # Shared helper functions
 ```
 
 ## Good First Issues
