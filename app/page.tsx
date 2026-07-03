@@ -8,7 +8,7 @@ export default function LandingPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background font-sans">
       {/* Navigation */}
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
           <div className="flex items-center gap-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
@@ -19,7 +19,7 @@ export default function LandingPage() {
           <nav className="hidden md:flex gap-6 text-sm font-medium text-muted-foreground">
             <Link href="#features" className="hover:text-primary transition-colors">Features</Link>
             <Link href="#architecture" className="hover:text-primary transition-colors">Architecture</Link>
-            <Link href="https://github.com/your-org/stellar-payroll" target="_blank" className="hover:text-primary transition-colors">GitHub</Link>
+            <Link href="https://github.com/darius-daniel/stellar-payroll" target="_blank" className="hover:text-primary transition-colors">GitHub</Link>
           </nav>
           <div className="flex items-center gap-4">
             <Button variant="ghost" className="hidden sm:inline-flex">Sign In</Button>
@@ -31,7 +31,7 @@ export default function LandingPage() {
       <main className="flex-1">
         {/* Hero Section */}
         <section className="relative overflow-hidden py-24 md:py-32 lg:py-40">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-background -z-10" />
+          <div className="absolute inset-0 bg-linear-to-br from-primary/10 via-background to-background -z-10" />
           <div className="container mx-auto px-4 text-center">
             <Badge variant="secondary" className="mb-6 px-4 py-1.5 text-sm font-medium shadow-sm">
               <span className="flex items-center gap-2">
@@ -42,7 +42,7 @@ export default function LandingPage() {
                 Powered by the Stellar Network
               </span>
             </Badge>
-            <h1 className="mx-auto max-w-4xl text-5xl font-extrabold tracking-tight sm:text-6xl md:text-7xl lg:text-8xl bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
+            <h1 className="mx-auto max-w-4xl text-5xl font-extrabold tracking-tight sm:text-6xl md:text-7xl lg:text-8xl bg-clip-text text-transparent bg-linear-to-r from-foreground to-foreground/70">
               The Future of Global <br className="hidden sm:block" />
               <span className="text-primary">Payroll Execution</span>
             </h1>
@@ -151,7 +151,7 @@ export default function LandingPage() {
                 </div>
               </div>
               <div className="relative">
-                <div className="absolute -inset-4 rounded-xl bg-gradient-to-r from-primary to-primary/50 opacity-20 blur-2xl" />
+                <div className="absolute -inset-4 rounded-xl bg-linear-to-r from-primary to-primary/50 opacity-20 blur-2xl" />
                 <Card className="relative border-border/50 bg-background/80 shadow-2xl backdrop-blur">
                   <CardHeader>
                     <CardTitle>Recent Payroll Run</CardTitle>

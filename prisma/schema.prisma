@@ -11,3 +11,62 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model Company {
+  id         String       @id @default(ulid())
+  name       String
+  employees  Employee[]
+  PayrollRun PayrollRun[]
+  createdAt  DateTime     @default(now()) @map("created_at")
+  updatedAt  DateTime     @updatedAt @map("updated_at")
+
+  @@map("companies")
+}
+
+model Employee {
+  id             String       @id @default(ulid())
+  companyId      String       @map("company_id")
+  company        Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  firstName      String
+  lastName       String
+  email          String       @unique
+  stellarAddress String
+  salary         Int
+  active         Boolean      @default(true)
+  createdAt      DateTime     @default(now()) @map("created_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+  payrollRuns    PayrollRun[]
+
+  @@index([companyId, createdAt, id, email])
+  @@map("employees")
+}
+
+// Represents one payroll event
+model PayrollRun {
+  id              String           @id @default(ulid())
+  companyId       String           @map("company_id")
+  company         Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  month           Int
+  year            Int
+  employees       Employee[]
+  payrollPayments PayrollPayment[]
+  status          String
+  createdAt       DateTime         @default(now()) @map("created_at")
+  updatedAt       DateTime         @updatedAt @map("updated_at")
+
+  @@index([companyId])
+  @@map("payroll_runs")
+}
+
+// Represents a single employee payment
+model PayrollPayment {
+  id            String     @id @default(ulid())
+  payrollRun    PayrollRun @relation(fields: [payrollRunId], references: [id], onDelete: Cascade)
+  payrollRunId  String
+  amount        Int
+  status        String
+  stellarTxHash String
+  createdAt     DateTime   @default(now()) @map("created_at")
+
+  @@map("payroll_payments")
+}
