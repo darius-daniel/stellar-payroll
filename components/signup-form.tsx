@@ -75,7 +75,7 @@ export function SignupForm({
           <Button type="submit">Create Account</Button>
         </Field>
         <FieldSeparator>Or continue with</FieldSeparator> */}
-        <Field>
+        <Field className="gap-6">
           <Button variant="outline" type="button">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
               <path
