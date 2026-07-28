@@ -5,7 +5,7 @@ import { useTheme } from "next-themes";
 import { Toggle } from "./ui/toggle";
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { setTheme } = useTheme();
 
   return (
     <Toggle
