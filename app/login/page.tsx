@@ -1,4 +1,4 @@
-"use client";
+'use client'
 
 import AuthBanner from "@/components/auth-banner";
 import AuthHeader from "@/components/auth-header";
