@@ -5,7 +5,7 @@
 
 generator client {
   provider = "prisma-client"
-  output   = "lib/db/generated/prisma"
+  output   = "../lib/db/generated/prisma"
 }
 
 datasource db {

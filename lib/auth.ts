@@ -1,4 +1,4 @@
-import { PrismaClient } from "@/prisma/lib/db/generated/prisma/client";
+import { PrismaClient } from "@/lib/db/generated/prisma/client";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { PrismaPg } from "@prisma/adapter-pg";
