@@ -1,26 +1,17 @@
 "use client";
 
-import * as React from "react";
-import { EclipseIcon, Moon, Sun, SunMoonIcon } from "lucide-react";
+import { SunMoon } from "lucide-react";
 import { useTheme } from "next-themes";
-
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { Toggle } from "./ui/toggle";
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { setTheme } = useTheme();
 
   return (
     <Toggle
       onClick={() => setTheme((prev) => (prev === "light" ? "dark" : "light"))}
     >
-      {theme === "light" ? <Sun /> : <Moon />}
+      <SunMoon />
     </Toggle>
   );
 }
