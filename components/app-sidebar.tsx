@@ -13,13 +13,16 @@ import {
   SidebarHeader,
   SidebarRail,
 } from "@/components/ui/sidebar"
-import { TerminalIcon, AudioLinesIcon, SearchIcon, SparklesIcon, HomeIcon, InboxIcon, CalendarIcon, Settings2Icon, BlocksIcon, Trash2Icon, MessageCircleQuestionIcon } from "lucide-react"
+import { TerminalIcon, AudioLinesIcon, SearchIcon, SparklesIcon, HomeIcon, InboxIcon, CalendarIcon, Settings2Icon, BlocksIcon, Trash2Icon, MessageCircleQuestionIcon, Zap } from "lucide-react"
+import Link from "next/link"
+import { ThemeToggle } from "./theme-toggle"
+import Logo from "./logo"
 
 // This is sample data.
 const data = {
   teams: [
     {
-      name: "Acme Inc",
+      name: "Stellar Payroll Inc.",
       logo: (
         <TerminalIcon
         />
@@ -27,7 +30,7 @@ const data = {
       plan: "Enterprise",
     },
     {
-      name: "Acme Corp.",
+      name: "Stellar Payroll LLC",
       logo: (
         <AudioLinesIcon
         />
@@ -35,7 +38,7 @@ const data = {
       plan: "Startup",
     },
     {
-      name: "Evil Corp.",
+      name: "Stellar Payroll Corp",
       logo: (
         <TerminalIcon
         />
@@ -285,9 +288,11 @@ const data = {
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar className="border-r-0" {...props}>
-      <SidebarHeader>
-        <TeamSwitcher teams={data.teams} />
-        <NavMain items={data.navMain} />
+      <SidebarHeader className="flex flex-row justify-between">
+        <Link href="/dashboard">
+          <Logo />
+        </Link>
+        <ThemeToggle />
       </SidebarHeader>
       <SidebarContent>
         <NavFavorites favorites={data.favorites} />
