@@ -15,7 +15,10 @@ export function SiteHeader() {
         <h1 className="text-sm font-medium">Documents</h1>
       </div>
 
-      <ThemeToggle />
+        <div className="flex px-4 lg:*:gap-2 lg:px-6">
+          <Separator orientation="vertical" className="mx-6 data-[orientation=vertical]:h-8"/>
+        <ThemeToggle />
+      </div>
     </header>
   )
 }
