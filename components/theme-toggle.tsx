@@ -9,6 +9,7 @@ export function ThemeToggle() {
 
   return (
     <Toggle
+      className="w-fit"
       onClick={() => setTheme((prev) => (prev === "light" ? "dark" : "light"))}
     >
       <SunMoon />

@@ -24,18 +24,19 @@ model Company {
 }
 
 model Employee {
-  id             String       @id @default(ulid())
-  companyId      String       @map("company_id")
-  company        Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  firstName      String
-  lastName       String
-  email          String       @unique
-  stellarAddress String
-  salary         Int
-  active         Boolean      @default(true)
-  createdAt      DateTime     @default(now()) @map("created_at")
-  updatedAt      DateTime     @updatedAt @map("updated_at")
-  payrollRuns    PayrollRun[]
+  id              String           @id @default(ulid())
+  companyId       String           @map("company_id")
+  company         Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  firstName       String
+  lastName        String
+  email           String           @unique
+  stellarAddress  String
+  salary          Decimal
+  active          Boolean          @default(true)
+  createdAt       DateTime         @default(now()) @map("created_at")
+  updatedAt       DateTime         @updatedAt @map("updated_at")
+  payrollRuns     PayrollRun[]
+  payrollPayments PayrollPayment[]
 
   @@index([companyId, createdAt, id, email])
   @@map("employees")
@@ -63,8 +64,10 @@ model PayrollRun {
 model PayrollPayment {
   id            String     @id @default(ulid())
   payrollRun    PayrollRun @relation(fields: [payrollRunId], references: [id], onDelete: Cascade)
-  payrollRunId  String
-  amount        Int
+  payrollRunId  String     @map("payroll_run_id")
+  employee      Employee   @relation(fields: [employeeId], references: [id])
+  employeeId    String     @map("employee_id")
+  amount        Decimal
   status        String
   stellarTxHash String
   createdAt     DateTime   @default(now()) @map("created_at")

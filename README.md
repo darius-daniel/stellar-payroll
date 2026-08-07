@@ -12,8 +12,8 @@ Traditional payroll systems are opaque, slow, and expensive. Stellar Payroll lev
 ```bash
 git clone https://github.com/your-org/stellar-payroll.git
 cd stellar-payroll
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 ## Architecture
