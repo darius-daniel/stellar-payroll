@@ -9,10 +9,16 @@ const prisma = new PrismaClient({
 });
 
 export const auth = betterAuth({
-  baseURL: process.env.BETTER_AUTH_URL, 
+  session: {
+    cookieCache: {
+      enabled: true,
+      maxAge: 5 * 60, // Cache duration in seconds (5 minutes)
+    },
+  },
+  baseURL: process.env.BETTER_AUTH_URL,
   plugins: [
     // ... other plugins
-    dash()
+    dash(),
   ],
   database: prismaAdapter(prisma, {
     provider: "postgresql", // or "mysql", "postgresql", ...etc
