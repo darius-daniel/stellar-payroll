@@ -31,9 +31,20 @@ import {
   FileIcon,
   CommandIcon,
 } from "lucide-react";
+import { Style, Avatar } from "@dicebear/core";
+import lorelei from "@dicebear/styles/lorelei.json" with { type: "json" };
 import Logo from "./logo";
 import { authClient } from "@/lib/auth-client";
 import { Skeleton } from "./ui/skeleton";
+
+const generateAvatar = (seed: string, style = lorelei): string => {
+  const styleObj = new Style(style);
+  const avatar = new Avatar(styleObj, {
+    seed,
+  });
+
+  return avatar.toDataUri();
+};
 
 const data = {
   user: {
@@ -175,7 +186,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             user={{
               name: session?.user?.name,
               email: session?.user?.email,
-              avatar: session?.user?.image,
+              avatar: session.user.image
+                ? session?.user?.image
+                : generateAvatar(session?.user?.email || "default"),
             }}
           />
         ) : (
