@@ -10,7 +10,7 @@ export const verifySession = cache(async () => {
   if (
     !session ||
     !session.data?.session ||
-    new Date(session.data.session.expiresAt) < new Date()
+    new Date(session.data.session.expiresAt) > new Date()
   ) {
     redirect("/login");
   }
