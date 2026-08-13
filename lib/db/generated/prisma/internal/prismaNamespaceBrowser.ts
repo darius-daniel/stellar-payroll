@@ -119,6 +119,7 @@ export type PayrollRunScalarFieldEnum = (typeof PayrollRunScalarFieldEnum)[keyof
 export const PayrollPaymentScalarFieldEnum = {
   id: 'id',
   payrollRunId: 'payrollRunId',
+  employeeId: 'employeeId',
   amount: 'amount',
   status: 'status',
   stellarTxHash: 'stellarTxHash',
@@ -135,7 +136,8 @@ export const UserScalarFieldEnum = {
   emailVerified: 'emailVerified',
   image: 'image',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  companyId: 'companyId'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]

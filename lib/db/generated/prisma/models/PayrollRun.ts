@@ -41,7 +41,7 @@ export type PayrollRunMinAggregateOutputType = {
   companyId: string | null
   month: number | null
   year: number | null
-  status: string | null
+  status: $Enums.PayrollRunStatus | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -51,7 +51,7 @@ export type PayrollRunMaxAggregateOutputType = {
   companyId: string | null
   month: number | null
   year: number | null
-  status: string | null
+  status: $Enums.PayrollRunStatus | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -200,7 +200,7 @@ export type PayrollRunGroupByOutputType = {
   companyId: string
   month: number
   year: number
-  status: string
+  status: $Enums.PayrollRunStatus
   createdAt: Date
   updatedAt: Date
   _count: PayrollRunCountAggregateOutputType | null
@@ -233,7 +233,7 @@ export type PayrollRunWhereInput = {
   companyId?: Prisma.StringFilter<"PayrollRun"> | string
   month?: Prisma.IntFilter<"PayrollRun"> | number
   year?: Prisma.IntFilter<"PayrollRun"> | number
-  status?: Prisma.StringFilter<"PayrollRun"> | string
+  status?: Prisma.EnumPayrollRunStatusFilter<"PayrollRun"> | $Enums.PayrollRunStatus
   createdAt?: Prisma.DateTimeFilter<"PayrollRun"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PayrollRun"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
@@ -262,7 +262,7 @@ export type PayrollRunWhereUniqueInput = Prisma.AtLeast<{
   companyId?: Prisma.StringFilter<"PayrollRun"> | string
   month?: Prisma.IntFilter<"PayrollRun"> | number
   year?: Prisma.IntFilter<"PayrollRun"> | number
-  status?: Prisma.StringFilter<"PayrollRun"> | string
+  status?: Prisma.EnumPayrollRunStatusFilter<"PayrollRun"> | $Enums.PayrollRunStatus
   createdAt?: Prisma.DateTimeFilter<"PayrollRun"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PayrollRun"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
@@ -293,7 +293,7 @@ export type PayrollRunScalarWhereWithAggregatesInput = {
   companyId?: Prisma.StringWithAggregatesFilter<"PayrollRun"> | string
   month?: Prisma.IntWithAggregatesFilter<"PayrollRun"> | number
   year?: Prisma.IntWithAggregatesFilter<"PayrollRun"> | number
-  status?: Prisma.StringWithAggregatesFilter<"PayrollRun"> | string
+  status?: Prisma.EnumPayrollRunStatusWithAggregatesFilter<"PayrollRun"> | $Enums.PayrollRunStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PayrollRun"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PayrollRun"> | Date | string
 }
@@ -302,7 +302,7 @@ export type PayrollRunCreateInput = {
   id?: string
   month: number
   year: number
-  status: string
+  status?: $Enums.PayrollRunStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutPayrollRunInput
@@ -315,7 +315,7 @@ export type PayrollRunUncheckedCreateInput = {
   companyId: string
   month: number
   year: number
-  status: string
+  status?: $Enums.PayrollRunStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   employees?: Prisma.EmployeeUncheckedCreateNestedManyWithoutPayrollRunsInput
@@ -326,7 +326,7 @@ export type PayrollRunUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   month?: Prisma.IntFieldUpdateOperationsInput | number
   year?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayrollRunStatusFieldUpdateOperationsInput | $Enums.PayrollRunStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutPayrollRunNestedInput
@@ -339,7 +339,7 @@ export type PayrollRunUncheckedUpdateInput = {
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   month?: Prisma.IntFieldUpdateOperationsInput | number
   year?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayrollRunStatusFieldUpdateOperationsInput | $Enums.PayrollRunStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employees?: Prisma.EmployeeUncheckedUpdateManyWithoutPayrollRunsNestedInput
@@ -351,7 +351,7 @@ export type PayrollRunCreateManyInput = {
   companyId: string
   month: number
   year: number
-  status: string
+  status?: $Enums.PayrollRunStatus
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -360,7 +360,7 @@ export type PayrollRunUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   month?: Prisma.IntFieldUpdateOperationsInput | number
   year?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayrollRunStatusFieldUpdateOperationsInput | $Enums.PayrollRunStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -370,7 +370,7 @@ export type PayrollRunUncheckedUpdateManyInput = {
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   month?: Prisma.IntFieldUpdateOperationsInput | number
   year?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayrollRunStatusFieldUpdateOperationsInput | $Enums.PayrollRunStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -510,6 +510,18 @@ export type PayrollRunUncheckedUpdateManyWithoutEmployeesNestedInput = {
   deleteMany?: Prisma.PayrollRunScalarWhereInput | Prisma.PayrollRunScalarWhereInput[]
 }
 
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type EnumPayrollRunStatusFieldUpdateOperationsInput = {
+  set?: $Enums.PayrollRunStatus
+}
+
 export type PayrollRunCreateNestedOneWithoutPayrollPaymentsInput = {
   create?: Prisma.XOR<Prisma.PayrollRunCreateWithoutPayrollPaymentsInput, Prisma.PayrollRunUncheckedCreateWithoutPayrollPaymentsInput>
   connectOrCreate?: Prisma.PayrollRunCreateOrConnectWithoutPayrollPaymentsInput
@@ -528,7 +540,7 @@ export type PayrollRunCreateWithoutCompanyInput = {
   id?: string
   month: number
   year: number
-  status: string
+  status?: $Enums.PayrollRunStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   employees?: Prisma.EmployeeCreateNestedManyWithoutPayrollRunsInput
@@ -539,7 +551,7 @@ export type PayrollRunUncheckedCreateWithoutCompanyInput = {
   id?: string
   month: number
   year: number
-  status: string
+  status?: $Enums.PayrollRunStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   employees?: Prisma.EmployeeUncheckedCreateNestedManyWithoutPayrollRunsInput
@@ -580,7 +592,7 @@ export type PayrollRunScalarWhereInput = {
   companyId?: Prisma.StringFilter<"PayrollRun"> | string
   month?: Prisma.IntFilter<"PayrollRun"> | number
   year?: Prisma.IntFilter<"PayrollRun"> | number
-  status?: Prisma.StringFilter<"PayrollRun"> | string
+  status?: Prisma.EnumPayrollRunStatusFilter<"PayrollRun"> | $Enums.PayrollRunStatus
   createdAt?: Prisma.DateTimeFilter<"PayrollRun"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PayrollRun"> | Date | string
 }
@@ -589,7 +601,7 @@ export type PayrollRunCreateWithoutEmployeesInput = {
   id?: string
   month: number
   year: number
-  status: string
+  status?: $Enums.PayrollRunStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutPayrollRunInput
@@ -601,7 +613,7 @@ export type PayrollRunUncheckedCreateWithoutEmployeesInput = {
   companyId: string
   month: number
   year: number
-  status: string
+  status?: $Enums.PayrollRunStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   payrollPayments?: Prisma.PayrollPaymentUncheckedCreateNestedManyWithoutPayrollRunInput
@@ -632,7 +644,7 @@ export type PayrollRunCreateWithoutPayrollPaymentsInput = {
   id?: string
   month: number
   year: number
-  status: string
+  status?: $Enums.PayrollRunStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutPayrollRunInput
@@ -644,7 +656,7 @@ export type PayrollRunUncheckedCreateWithoutPayrollPaymentsInput = {
   companyId: string
   month: number
   year: number
-  status: string
+  status?: $Enums.PayrollRunStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   employees?: Prisma.EmployeeUncheckedCreateNestedManyWithoutPayrollRunsInput
@@ -670,7 +682,7 @@ export type PayrollRunUpdateWithoutPayrollPaymentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   month?: Prisma.IntFieldUpdateOperationsInput | number
   year?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayrollRunStatusFieldUpdateOperationsInput | $Enums.PayrollRunStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutPayrollRunNestedInput
@@ -682,7 +694,7 @@ export type PayrollRunUncheckedUpdateWithoutPayrollPaymentsInput = {
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   month?: Prisma.IntFieldUpdateOperationsInput | number
   year?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayrollRunStatusFieldUpdateOperationsInput | $Enums.PayrollRunStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employees?: Prisma.EmployeeUncheckedUpdateManyWithoutPayrollRunsNestedInput
@@ -692,7 +704,7 @@ export type PayrollRunCreateManyCompanyInput = {
   id?: string
   month: number
   year: number
-  status: string
+  status?: $Enums.PayrollRunStatus
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -701,7 +713,7 @@ export type PayrollRunUpdateWithoutCompanyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   month?: Prisma.IntFieldUpdateOperationsInput | number
   year?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayrollRunStatusFieldUpdateOperationsInput | $Enums.PayrollRunStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employees?: Prisma.EmployeeUpdateManyWithoutPayrollRunsNestedInput
@@ -712,7 +724,7 @@ export type PayrollRunUncheckedUpdateWithoutCompanyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   month?: Prisma.IntFieldUpdateOperationsInput | number
   year?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayrollRunStatusFieldUpdateOperationsInput | $Enums.PayrollRunStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employees?: Prisma.EmployeeUncheckedUpdateManyWithoutPayrollRunsNestedInput
@@ -723,7 +735,7 @@ export type PayrollRunUncheckedUpdateManyWithoutCompanyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   month?: Prisma.IntFieldUpdateOperationsInput | number
   year?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayrollRunStatusFieldUpdateOperationsInput | $Enums.PayrollRunStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -732,7 +744,7 @@ export type PayrollRunUpdateWithoutEmployeesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   month?: Prisma.IntFieldUpdateOperationsInput | number
   year?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayrollRunStatusFieldUpdateOperationsInput | $Enums.PayrollRunStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutPayrollRunNestedInput
@@ -744,7 +756,7 @@ export type PayrollRunUncheckedUpdateWithoutEmployeesInput = {
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   month?: Prisma.IntFieldUpdateOperationsInput | number
   year?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayrollRunStatusFieldUpdateOperationsInput | $Enums.PayrollRunStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payrollPayments?: Prisma.PayrollPaymentUncheckedUpdateManyWithoutPayrollRunNestedInput
@@ -755,7 +767,7 @@ export type PayrollRunUncheckedUpdateManyWithoutEmployeesInput = {
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   month?: Prisma.IntFieldUpdateOperationsInput | number
   year?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayrollRunStatusFieldUpdateOperationsInput | $Enums.PayrollRunStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -872,7 +884,7 @@ export type $PayrollRunPayload<ExtArgs extends runtime.Types.Extensions.Internal
     companyId: string
     month: number
     year: number
-    status: string
+    status: $Enums.PayrollRunStatus
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["payrollRun"]>
@@ -1305,7 +1317,7 @@ export interface PayrollRunFieldRefs {
   readonly companyId: Prisma.FieldRef<"PayrollRun", 'String'>
   readonly month: Prisma.FieldRef<"PayrollRun", 'Int'>
   readonly year: Prisma.FieldRef<"PayrollRun", 'Int'>
-  readonly status: Prisma.FieldRef<"PayrollRun", 'String'>
+  readonly status: Prisma.FieldRef<"PayrollRun", 'PayrollRunStatus'>
   readonly createdAt: Prisma.FieldRef<"PayrollRun", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"PayrollRun", 'DateTime'>
 }

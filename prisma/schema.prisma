@@ -15,8 +15,9 @@ datasource db {
 model Company {
   id         String       @id @default(ulid())
   name       String
+  users      User[]
   employees  Employee[]
-  PayrollRun PayrollRun[]
+  payrollRun PayrollRun[]
   createdAt  DateTime     @default(now()) @map("created_at")
   updatedAt  DateTime     @updatedAt @map("updated_at")
 
@@ -29,15 +30,16 @@ model Employee {
   company         Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
   firstName       String
   lastName        String
-  email           String           @unique
+  email           String
   stellarAddress  String
-  salary          Decimal
+  salary          Decimal          @db.Decimal(18, 7)
   active          Boolean          @default(true)
   createdAt       DateTime         @default(now()) @map("created_at")
   updatedAt       DateTime         @updatedAt @map("updated_at")
   payrollRuns     PayrollRun[]
   payrollPayments PayrollPayment[]
 
+  @@unique([companyId, email])
   @@index([companyId, createdAt, id, email])
   @@map("employees")
 }
@@ -51,7 +53,7 @@ model PayrollRun {
   year            Int
   employees       Employee[]
   payrollPayments PayrollPayment[]
-  status          String
+  status          PayrollRunStatus @default(PROCESSING)
   createdAt       DateTime         @default(now()) @map("created_at")
   updatedAt       DateTime         @updatedAt @map("updated_at")
 
@@ -59,20 +61,33 @@ model PayrollRun {
   @@map("payroll_runs")
 }
 
+enum PayrollRunStatus {
+  DRAFT
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
 // Represents a single employee payment
 
 model PayrollPayment {
-  id            String     @id @default(ulid())
-  payrollRun    PayrollRun @relation(fields: [payrollRunId], references: [id], onDelete: Cascade)
-  payrollRunId  String     @map("payroll_run_id")
-  employee      Employee   @relation(fields: [employeeId], references: [id])
-  employeeId    String     @map("employee_id")
-  amount        Decimal
-  status        String
-  stellarTxHash String
-  createdAt     DateTime   @default(now()) @map("created_at")
+  id            String               @id @default(ulid())
+  payrollRun    PayrollRun           @relation(fields: [payrollRunId], references: [id], onDelete: Cascade)
+  payrollRunId  String               @map("payroll_run_id")
+  employee      Employee             @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  employeeId    String               @map("employee_id")
+  amount        Decimal              @db.Decimal(18, 7)
+  status        PayrollPaymentStatus @default(PROCESSING)
+  stellarTxHash String?
+  createdAt     DateTime             @default(now()) @map("created_at")
 
   @@map("payroll_payments")
+}
+
+enum PayrollPaymentStatus {
+  PROCESSING
+  SUCCESS
+  FAILED
 }
 
 model User {
@@ -85,6 +100,8 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  companyId     String?
+  company       Company?  @relation(fields: [companyId], references: [id])
 
   @@unique([email])
   @@map("user")

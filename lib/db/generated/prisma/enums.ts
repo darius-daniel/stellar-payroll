@@ -9,7 +9,20 @@
 * 🟢 You can import this file directly.
 */
 
+export const PayrollRunStatus = {
+  DRAFT: 'DRAFT',
+  PROCESSING: 'PROCESSING',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED'
+} as const
+
+export type PayrollRunStatus = (typeof PayrollRunStatus)[keyof typeof PayrollRunStatus]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const PayrollPaymentStatus = {
+  PROCESSING: 'PROCESSING',
+  SUCCESS: 'SUCCESS',
+  FAILED: 'FAILED'
+} as const
+
+export type PayrollPaymentStatus = (typeof PayrollPaymentStatus)[keyof typeof PayrollPaymentStatus]

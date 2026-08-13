@@ -27,11 +27,11 @@ export type AggregateEmployee = {
 }
 
 export type EmployeeAvgAggregateOutputType = {
-  salary: number | null
+  salary: runtime.Decimal | null
 }
 
 export type EmployeeSumAggregateOutputType = {
-  salary: number | null
+  salary: runtime.Decimal | null
 }
 
 export type EmployeeMinAggregateOutputType = {
@@ -41,7 +41,7 @@ export type EmployeeMinAggregateOutputType = {
   lastName: string | null
   email: string | null
   stellarAddress: string | null
-  salary: number | null
+  salary: runtime.Decimal | null
   active: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -54,7 +54,7 @@ export type EmployeeMaxAggregateOutputType = {
   lastName: string | null
   email: string | null
   stellarAddress: string | null
-  salary: number | null
+  salary: runtime.Decimal | null
   active: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -216,7 +216,7 @@ export type EmployeeGroupByOutputType = {
   lastName: string
   email: string
   stellarAddress: string
-  salary: number
+  salary: runtime.Decimal
   active: boolean
   createdAt: Date
   updatedAt: Date
@@ -252,12 +252,13 @@ export type EmployeeWhereInput = {
   lastName?: Prisma.StringFilter<"Employee"> | string
   email?: Prisma.StringFilter<"Employee"> | string
   stellarAddress?: Prisma.StringFilter<"Employee"> | string
-  salary?: Prisma.IntFilter<"Employee"> | number
+  salary?: Prisma.DecimalFilter<"Employee"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: Prisma.BoolFilter<"Employee"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Employee"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Employee"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
   payrollRuns?: Prisma.PayrollRunListRelationFilter
+  payrollPayments?: Prisma.PayrollPaymentListRelationFilter
 }
 
 export type EmployeeOrderByWithRelationInput = {
@@ -273,25 +274,28 @@ export type EmployeeOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   company?: Prisma.CompanyOrderByWithRelationInput
   payrollRuns?: Prisma.PayrollRunOrderByRelationAggregateInput
+  payrollPayments?: Prisma.PayrollPaymentOrderByRelationAggregateInput
 }
 
 export type EmployeeWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  email?: string
+  companyId_email?: Prisma.EmployeeCompanyIdEmailCompoundUniqueInput
   AND?: Prisma.EmployeeWhereInput | Prisma.EmployeeWhereInput[]
   OR?: Prisma.EmployeeWhereInput[]
   NOT?: Prisma.EmployeeWhereInput | Prisma.EmployeeWhereInput[]
   companyId?: Prisma.StringFilter<"Employee"> | string
   firstName?: Prisma.StringFilter<"Employee"> | string
   lastName?: Prisma.StringFilter<"Employee"> | string
+  email?: Prisma.StringFilter<"Employee"> | string
   stellarAddress?: Prisma.StringFilter<"Employee"> | string
-  salary?: Prisma.IntFilter<"Employee"> | number
+  salary?: Prisma.DecimalFilter<"Employee"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: Prisma.BoolFilter<"Employee"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Employee"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Employee"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
   payrollRuns?: Prisma.PayrollRunListRelationFilter
-}, "id" | "email">
+  payrollPayments?: Prisma.PayrollPaymentListRelationFilter
+}, "id" | "companyId_email">
 
 export type EmployeeOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -321,7 +325,7 @@ export type EmployeeScalarWhereWithAggregatesInput = {
   lastName?: Prisma.StringWithAggregatesFilter<"Employee"> | string
   email?: Prisma.StringWithAggregatesFilter<"Employee"> | string
   stellarAddress?: Prisma.StringWithAggregatesFilter<"Employee"> | string
-  salary?: Prisma.IntWithAggregatesFilter<"Employee"> | number
+  salary?: Prisma.DecimalWithAggregatesFilter<"Employee"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: Prisma.BoolWithAggregatesFilter<"Employee"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Employee"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Employee"> | Date | string
@@ -333,12 +337,13 @@ export type EmployeeCreateInput = {
   lastName: string
   email: string
   stellarAddress: string
-  salary: number
+  salary: runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutEmployeesInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutEmployeesInput
+  payrollPayments?: Prisma.PayrollPaymentCreateNestedManyWithoutEmployeeInput
 }
 
 export type EmployeeUncheckedCreateInput = {
@@ -348,11 +353,12 @@ export type EmployeeUncheckedCreateInput = {
   lastName: string
   email: string
   stellarAddress: string
-  salary: number
+  salary: runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutEmployeesInput
+  payrollPayments?: Prisma.PayrollPaymentUncheckedCreateNestedManyWithoutEmployeeInput
 }
 
 export type EmployeeUpdateInput = {
@@ -361,12 +367,13 @@ export type EmployeeUpdateInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   stellarAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  salary?: Prisma.IntFieldUpdateOperationsInput | number
+  salary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutEmployeesNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutEmployeesNestedInput
+  payrollPayments?: Prisma.PayrollPaymentUpdateManyWithoutEmployeeNestedInput
 }
 
 export type EmployeeUncheckedUpdateInput = {
@@ -376,11 +383,12 @@ export type EmployeeUncheckedUpdateInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   stellarAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  salary?: Prisma.IntFieldUpdateOperationsInput | number
+  salary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutEmployeesNestedInput
+  payrollPayments?: Prisma.PayrollPaymentUncheckedUpdateManyWithoutEmployeeNestedInput
 }
 
 export type EmployeeCreateManyInput = {
@@ -390,7 +398,7 @@ export type EmployeeCreateManyInput = {
   lastName: string
   email: string
   stellarAddress: string
-  salary: number
+  salary: runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -402,7 +410,7 @@ export type EmployeeUpdateManyMutationInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   stellarAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  salary?: Prisma.IntFieldUpdateOperationsInput | number
+  salary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -415,7 +423,7 @@ export type EmployeeUncheckedUpdateManyInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   stellarAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  salary?: Prisma.IntFieldUpdateOperationsInput | number
+  salary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -429,6 +437,11 @@ export type EmployeeListRelationFilter = {
 
 export type EmployeeOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type EmployeeCompanyIdEmailCompoundUniqueInput = {
+  companyId: string
+  email: string
 }
 
 export type EmployeeCountOrderByAggregateInput = {
@@ -478,6 +491,11 @@ export type EmployeeSumOrderByAggregateInput = {
   salary?: Prisma.SortOrder
 }
 
+export type EmployeeScalarRelationFilter = {
+  is?: Prisma.EmployeeWhereInput
+  isNot?: Prisma.EmployeeWhereInput
+}
+
 export type EmployeeCreateNestedManyWithoutCompanyInput = {
   create?: Prisma.XOR<Prisma.EmployeeCreateWithoutCompanyInput, Prisma.EmployeeUncheckedCreateWithoutCompanyInput> | Prisma.EmployeeCreateWithoutCompanyInput[] | Prisma.EmployeeUncheckedCreateWithoutCompanyInput[]
   connectOrCreate?: Prisma.EmployeeCreateOrConnectWithoutCompanyInput | Prisma.EmployeeCreateOrConnectWithoutCompanyInput[]
@@ -520,12 +538,12 @@ export type EmployeeUncheckedUpdateManyWithoutCompanyNestedInput = {
   deleteMany?: Prisma.EmployeeScalarWhereInput | Prisma.EmployeeScalarWhereInput[]
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type DecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type BoolFieldUpdateOperationsInput = {
@@ -570,17 +588,32 @@ export type EmployeeUncheckedUpdateManyWithoutPayrollRunsNestedInput = {
   deleteMany?: Prisma.EmployeeScalarWhereInput | Prisma.EmployeeScalarWhereInput[]
 }
 
+export type EmployeeCreateNestedOneWithoutPayrollPaymentsInput = {
+  create?: Prisma.XOR<Prisma.EmployeeCreateWithoutPayrollPaymentsInput, Prisma.EmployeeUncheckedCreateWithoutPayrollPaymentsInput>
+  connectOrCreate?: Prisma.EmployeeCreateOrConnectWithoutPayrollPaymentsInput
+  connect?: Prisma.EmployeeWhereUniqueInput
+}
+
+export type EmployeeUpdateOneRequiredWithoutPayrollPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.EmployeeCreateWithoutPayrollPaymentsInput, Prisma.EmployeeUncheckedCreateWithoutPayrollPaymentsInput>
+  connectOrCreate?: Prisma.EmployeeCreateOrConnectWithoutPayrollPaymentsInput
+  upsert?: Prisma.EmployeeUpsertWithoutPayrollPaymentsInput
+  connect?: Prisma.EmployeeWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EmployeeUpdateToOneWithWhereWithoutPayrollPaymentsInput, Prisma.EmployeeUpdateWithoutPayrollPaymentsInput>, Prisma.EmployeeUncheckedUpdateWithoutPayrollPaymentsInput>
+}
+
 export type EmployeeCreateWithoutCompanyInput = {
   id?: string
   firstName: string
   lastName: string
   email: string
   stellarAddress: string
-  salary: number
+  salary: runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutEmployeesInput
+  payrollPayments?: Prisma.PayrollPaymentCreateNestedManyWithoutEmployeeInput
 }
 
 export type EmployeeUncheckedCreateWithoutCompanyInput = {
@@ -589,11 +622,12 @@ export type EmployeeUncheckedCreateWithoutCompanyInput = {
   lastName: string
   email: string
   stellarAddress: string
-  salary: number
+  salary: runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutEmployeesInput
+  payrollPayments?: Prisma.PayrollPaymentUncheckedCreateNestedManyWithoutEmployeeInput
 }
 
 export type EmployeeCreateOrConnectWithoutCompanyInput = {
@@ -632,7 +666,7 @@ export type EmployeeScalarWhereInput = {
   lastName?: Prisma.StringFilter<"Employee"> | string
   email?: Prisma.StringFilter<"Employee"> | string
   stellarAddress?: Prisma.StringFilter<"Employee"> | string
-  salary?: Prisma.IntFilter<"Employee"> | number
+  salary?: Prisma.DecimalFilter<"Employee"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: Prisma.BoolFilter<"Employee"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Employee"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Employee"> | Date | string
@@ -644,11 +678,12 @@ export type EmployeeCreateWithoutPayrollRunsInput = {
   lastName: string
   email: string
   stellarAddress: string
-  salary: number
+  salary: runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutEmployeesInput
+  payrollPayments?: Prisma.PayrollPaymentCreateNestedManyWithoutEmployeeInput
 }
 
 export type EmployeeUncheckedCreateWithoutPayrollRunsInput = {
@@ -658,10 +693,11 @@ export type EmployeeUncheckedCreateWithoutPayrollRunsInput = {
   lastName: string
   email: string
   stellarAddress: string
-  salary: number
+  salary: runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  payrollPayments?: Prisma.PayrollPaymentUncheckedCreateNestedManyWithoutEmployeeInput
 }
 
 export type EmployeeCreateOrConnectWithoutPayrollRunsInput = {
@@ -685,13 +721,85 @@ export type EmployeeUpdateManyWithWhereWithoutPayrollRunsInput = {
   data: Prisma.XOR<Prisma.EmployeeUpdateManyMutationInput, Prisma.EmployeeUncheckedUpdateManyWithoutPayrollRunsInput>
 }
 
+export type EmployeeCreateWithoutPayrollPaymentsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  stellarAddress: string
+  salary: runtime.Decimal | runtime.DecimalJsLike | number | string
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company: Prisma.CompanyCreateNestedOneWithoutEmployeesInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutEmployeesInput
+}
+
+export type EmployeeUncheckedCreateWithoutPayrollPaymentsInput = {
+  id?: string
+  companyId: string
+  firstName: string
+  lastName: string
+  email: string
+  stellarAddress: string
+  salary: runtime.Decimal | runtime.DecimalJsLike | number | string
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutEmployeesInput
+}
+
+export type EmployeeCreateOrConnectWithoutPayrollPaymentsInput = {
+  where: Prisma.EmployeeWhereUniqueInput
+  create: Prisma.XOR<Prisma.EmployeeCreateWithoutPayrollPaymentsInput, Prisma.EmployeeUncheckedCreateWithoutPayrollPaymentsInput>
+}
+
+export type EmployeeUpsertWithoutPayrollPaymentsInput = {
+  update: Prisma.XOR<Prisma.EmployeeUpdateWithoutPayrollPaymentsInput, Prisma.EmployeeUncheckedUpdateWithoutPayrollPaymentsInput>
+  create: Prisma.XOR<Prisma.EmployeeCreateWithoutPayrollPaymentsInput, Prisma.EmployeeUncheckedCreateWithoutPayrollPaymentsInput>
+  where?: Prisma.EmployeeWhereInput
+}
+
+export type EmployeeUpdateToOneWithWhereWithoutPayrollPaymentsInput = {
+  where?: Prisma.EmployeeWhereInput
+  data: Prisma.XOR<Prisma.EmployeeUpdateWithoutPayrollPaymentsInput, Prisma.EmployeeUncheckedUpdateWithoutPayrollPaymentsInput>
+}
+
+export type EmployeeUpdateWithoutPayrollPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  stellarAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  salary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUpdateOneRequiredWithoutEmployeesNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutEmployeesNestedInput
+}
+
+export type EmployeeUncheckedUpdateWithoutPayrollPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  companyId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  stellarAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  salary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutEmployeesNestedInput
+}
+
 export type EmployeeCreateManyCompanyInput = {
   id?: string
   firstName: string
   lastName: string
   email: string
   stellarAddress: string
-  salary: number
+  salary: runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -703,11 +811,12 @@ export type EmployeeUpdateWithoutCompanyInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   stellarAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  salary?: Prisma.IntFieldUpdateOperationsInput | number
+  salary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutEmployeesNestedInput
+  payrollPayments?: Prisma.PayrollPaymentUpdateManyWithoutEmployeeNestedInput
 }
 
 export type EmployeeUncheckedUpdateWithoutCompanyInput = {
@@ -716,11 +825,12 @@ export type EmployeeUncheckedUpdateWithoutCompanyInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   stellarAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  salary?: Prisma.IntFieldUpdateOperationsInput | number
+  salary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutEmployeesNestedInput
+  payrollPayments?: Prisma.PayrollPaymentUncheckedUpdateManyWithoutEmployeeNestedInput
 }
 
 export type EmployeeUncheckedUpdateManyWithoutCompanyInput = {
@@ -729,7 +839,7 @@ export type EmployeeUncheckedUpdateManyWithoutCompanyInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   stellarAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  salary?: Prisma.IntFieldUpdateOperationsInput | number
+  salary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -741,11 +851,12 @@ export type EmployeeUpdateWithoutPayrollRunsInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   stellarAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  salary?: Prisma.IntFieldUpdateOperationsInput | number
+  salary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutEmployeesNestedInput
+  payrollPayments?: Prisma.PayrollPaymentUpdateManyWithoutEmployeeNestedInput
 }
 
 export type EmployeeUncheckedUpdateWithoutPayrollRunsInput = {
@@ -755,10 +866,11 @@ export type EmployeeUncheckedUpdateWithoutPayrollRunsInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   stellarAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  salary?: Prisma.IntFieldUpdateOperationsInput | number
+  salary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payrollPayments?: Prisma.PayrollPaymentUncheckedUpdateManyWithoutEmployeeNestedInput
 }
 
 export type EmployeeUncheckedUpdateManyWithoutPayrollRunsInput = {
@@ -768,7 +880,7 @@ export type EmployeeUncheckedUpdateManyWithoutPayrollRunsInput = {
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   stellarAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  salary?: Prisma.IntFieldUpdateOperationsInput | number
+  salary?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -781,10 +893,12 @@ export type EmployeeUncheckedUpdateManyWithoutPayrollRunsInput = {
 
 export type EmployeeCountOutputType = {
   payrollRuns: number
+  payrollPayments: number
 }
 
 export type EmployeeCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   payrollRuns?: boolean | EmployeeCountOutputTypeCountPayrollRunsArgs
+  payrollPayments?: boolean | EmployeeCountOutputTypeCountPayrollPaymentsArgs
 }
 
 /**
@@ -804,6 +918,13 @@ export type EmployeeCountOutputTypeCountPayrollRunsArgs<ExtArgs extends runtime.
   where?: Prisma.PayrollRunWhereInput
 }
 
+/**
+ * EmployeeCountOutputType without action
+ */
+export type EmployeeCountOutputTypeCountPayrollPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayrollPaymentWhereInput
+}
+
 
 export type EmployeeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -818,6 +939,7 @@ export type EmployeeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   updatedAt?: boolean
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   payrollRuns?: boolean | Prisma.Employee$payrollRunsArgs<ExtArgs>
+  payrollPayments?: boolean | Prisma.Employee$payrollPaymentsArgs<ExtArgs>
   _count?: boolean | Prisma.EmployeeCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["employee"]>
 
@@ -866,6 +988,7 @@ export type EmployeeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type EmployeeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   payrollRuns?: boolean | Prisma.Employee$payrollRunsArgs<ExtArgs>
+  payrollPayments?: boolean | Prisma.Employee$payrollPaymentsArgs<ExtArgs>
   _count?: boolean | Prisma.EmployeeCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type EmployeeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -880,6 +1003,7 @@ export type $EmployeePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     company: Prisma.$CompanyPayload<ExtArgs>
     payrollRuns: Prisma.$PayrollRunPayload<ExtArgs>[]
+    payrollPayments: Prisma.$PayrollPaymentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -888,7 +1012,7 @@ export type $EmployeePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     lastName: string
     email: string
     stellarAddress: string
-    salary: number
+    salary: runtime.Decimal
     active: boolean
     createdAt: Date
     updatedAt: Date
@@ -1288,6 +1412,7 @@ export interface Prisma__EmployeeClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   company<T extends Prisma.CompanyDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CompanyDefaultArgs<ExtArgs>>): Prisma.Prisma__CompanyClient<runtime.Types.Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   payrollRuns<T extends Prisma.Employee$payrollRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Employee$payrollRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payrollPayments<T extends Prisma.Employee$payrollPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Employee$payrollPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1323,7 +1448,7 @@ export interface EmployeeFieldRefs {
   readonly lastName: Prisma.FieldRef<"Employee", 'String'>
   readonly email: Prisma.FieldRef<"Employee", 'String'>
   readonly stellarAddress: Prisma.FieldRef<"Employee", 'String'>
-  readonly salary: Prisma.FieldRef<"Employee", 'Int'>
+  readonly salary: Prisma.FieldRef<"Employee", 'Decimal'>
   readonly active: Prisma.FieldRef<"Employee", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Employee", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Employee", 'DateTime'>
@@ -1749,6 +1874,30 @@ export type Employee$payrollRunsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.PayrollRunScalarFieldEnum | Prisma.PayrollRunScalarFieldEnum[]
+}
+
+/**
+ * Employee.payrollPayments
+ */
+export type Employee$payrollPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayrollPayment
+   */
+  select?: Prisma.PayrollPaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayrollPayment
+   */
+  omit?: Prisma.PayrollPaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayrollPaymentInclude<ExtArgs> | null
+  where?: Prisma.PayrollPaymentWhereInput
+  orderBy?: Prisma.PayrollPaymentOrderByWithRelationInput | Prisma.PayrollPaymentOrderByWithRelationInput[]
+  cursor?: Prisma.PayrollPaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayrollPaymentScalarFieldEnum | Prisma.PayrollPaymentScalarFieldEnum[]
 }
 
 /**
